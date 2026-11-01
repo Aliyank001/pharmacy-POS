@@ -14,7 +14,7 @@ import pk.mediflow.inventory.*;
 import pk.mediflow.medicines.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
-@ActiveProfiles({"medicine-demo", "test"})
+@ActiveProfiles("test")
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class SaleApiTest {
     @LocalServerPort int port;
@@ -45,5 +45,6 @@ class SaleApiTest {
         assertThat(send("GET","/api/sales?from=2027-01-01&to=2026-01-01",null).statusCode()).isEqualTo(400);
     }
 }
+
 
 

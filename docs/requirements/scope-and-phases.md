@@ -1,3 +1,5 @@
+> Current delivery target: disposable portfolio demo. Signup is disabled, a public demo login is provided, and PostgreSQL is disconnected in the default mode. Page refresh resets the visitor's isolated sample workspace. The database implementation below is retained as optional future client work.
+
 # Portfolio scope
 
 Build a single-branch Pharmacy Inventory & Billing website using Java Spring Boot, PostgreSQL and a simple React interface.
@@ -13,5 +15,6 @@ Build a single-branch Pharmacy Inventory & Billing website using Java Spring Boo
 9. Portfolio delivery: core business tests, sample data, README, screenshots and deployment.
 
 Out of scope: mobile/desktop apps, multi-business/branch SaaS, public signup, detailed staff permissions, Excel import/export, transfers, supplier accounting, clinic records, shifts, expenses, notifications, tax integrations and offline operation.
+
 
 

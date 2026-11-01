@@ -12,6 +12,7 @@ import org.springframework.stereotype.Repository;
 public class InMemoryStockRepository implements StockRepository {
     private final Map<UUID, StockBatch> batches = new HashMap<>();
     private final List<StockMovement> movements = new ArrayList<>();
+    public synchronized void clear() { batches.clear(); movements.clear(); }
 
     @Override
     public synchronized List<StockBatch> batches() { return List.copyOf(batches.values()); }

@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository
-@Profile("!test")
+@Profile("!test & !portfolio-demo")
 @Transactional(readOnly = true)
 public class JpaStockRepository implements StockRepository {
     private final EntityManager entities;
@@ -24,3 +24,4 @@ public class JpaStockRepository implements StockRepository {
         entities.persist(new StockMovementEntity(movement));
     }
 }
+

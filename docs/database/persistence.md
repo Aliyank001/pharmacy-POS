@@ -61,3 +61,7 @@ mvn "-Dmaven.repo.local=.m2-cache" test "-Dpharmacy.db.integration=true"
 PostgresPersistenceTest creates a randomly named pharmacy_it_ schema inside the configured database, applies the real migration, tests a fresh application context, duplicate checkout recovery, rollback and concurrent checkouts across two application instances, then drops only that generated schema. It never resets the public schema. Without the explicit property, this test is skipped. Unit/API tests select test and use isolated memory repositories with an H2 bootstrap datasource, not the real database.
 
 Database backup/restore and production hosting are separate upcoming operations work.
+
+## Current portfolio default
+
+Persistence is now optional. Select the database profile explicitly to use this implementation. portfolio-demo is the default, disables database auto-configuration and never loads local-db.properties. medicine-demo now aliases portfolio-demo. See ../operations/portfolio-demo.md.

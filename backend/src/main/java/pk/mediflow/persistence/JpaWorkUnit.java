@@ -9,7 +9,7 @@ import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
 @Component
-@Profile("!test")
+@Profile("!test & !portfolio-demo")
 public class JpaWorkUnit implements WorkUnit {
     private final TransactionTemplate transaction;
     private final EntityManager entities;
@@ -28,3 +28,4 @@ public class JpaWorkUnit implements WorkUnit {
         });
     }
 }
+

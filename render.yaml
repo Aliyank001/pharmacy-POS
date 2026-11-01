@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: mediflow-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: portfolio-demo,live

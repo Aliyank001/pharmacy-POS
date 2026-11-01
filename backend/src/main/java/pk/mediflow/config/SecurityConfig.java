@@ -46,6 +46,7 @@ public class SecurityConfig {
                     response.getWriter().write("{\"status\":403,\"detail\":\"Access denied or security token expired. Refresh and try again.\"}");
                 }))
             .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/", "/index.html", "/assets/**", "/favicon.ico", "/login", "/signup", "/pos", "/medicines", "/stock", "/sales", "/about", "/error").permitAll()
                 .requestMatchers("/api/health", "/api/auth/setup", "/api/auth/csrf", "/api/auth/signup", "/api/auth/login").permitAll()
                 .requestMatchers("/api/auth/me", "/api/auth/logout").authenticated()
                 .requestMatchers("/api/medicines", "/api/medicines/**", "/api/stock/**", "/api/sales", "/api/sales/**", "/api/demo/**").hasRole("ADMIN")

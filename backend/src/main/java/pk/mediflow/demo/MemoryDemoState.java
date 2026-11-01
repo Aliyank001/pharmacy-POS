@@ -7,6 +7,7 @@ import org.springframework.stereotype.Component;
 @Profile("test")
 public class MemoryDemoState implements DemoState {
     private boolean loaded;
+    public void clear() { loaded = false; }
     public boolean loaded() { return loaded; }
     public void markLoaded() { loaded = true; }
 }

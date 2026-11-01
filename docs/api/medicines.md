@@ -1,3 +1,5 @@
+> Current default: portfolio-demo uses a fixed public login and temporary session storage. These persistent-mode notes apply only when the database profile is explicitly selected. See ../operations/portfolio-demo.md for current demo behavior.
+
 # Medicine API
 
 Catalog entries are stored in PostgreSQL. Batches and quantities live in the inventory module, and billing is a separate module. All records survive application restarts.
@@ -49,4 +51,5 @@ Invoke-RestMethod -Method Patch -Uri "http://127.0.0.1:8081/api/medicines/$($med
 ## Java structure
 
 MedicineController handles HTTP; MedicineService applies rules inside WorkUnit transactions; MedicineRepository defines storage operations; JpaMedicineRepository maps MedicineEntity records to immutable Medicine DTOs. InMemoryMedicineRepository is only active in tests. See ../database/persistence.md for database integration checks.
+
 

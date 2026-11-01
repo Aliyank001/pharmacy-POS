@@ -8,6 +8,7 @@ import org.springframework.stereotype.Repository;
 public class InMemorySaleRepository implements SaleRepository {
     private final Map<UUID, Sale> sales = new HashMap<>();
     private final Map<UUID, CheckoutRequest> requests = new HashMap<>();
+    public synchronized void clear() { sales.clear(); requests.clear(); }
 
     public synchronized void save(Sale sale, CheckoutRequest request) {
         requests.put(sale.id(), request);

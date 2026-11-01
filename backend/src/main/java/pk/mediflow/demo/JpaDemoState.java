@@ -7,7 +7,7 @@ import org.springframework.transaction.annotation.Transactional;
 import pk.mediflow.persistence.ApplicationStateEntity;
 
 @Repository
-@Profile("!test")
+@Profile("!test & !portfolio-demo")
 @Transactional(readOnly = true)
 public class JpaDemoState implements DemoState {
     private final EntityManager entities;
@@ -16,3 +16,4 @@ public class JpaDemoState implements DemoState {
     @Transactional
     public void markLoaded() { entities.find(ApplicationStateEntity.class, 1).markDemoSeeded(); }
 }
+

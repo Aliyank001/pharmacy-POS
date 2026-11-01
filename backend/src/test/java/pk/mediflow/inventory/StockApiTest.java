@@ -12,7 +12,7 @@ import org.springframework.test.context.ActiveProfiles;
 import pk.mediflow.medicines.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
-@ActiveProfiles({"medicine-demo", "test"})
+@ActiveProfiles("test")
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class StockApiTest {
     @LocalServerPort int port;
@@ -46,5 +46,6 @@ class StockApiTest {
         assertThat(send("GET", "/api/stock/batches?medicineId=invalid", null).statusCode()).isEqualTo(400);
     }
 }
+
 
 

@@ -1,3 +1,5 @@
+> Current default: portfolio-demo uses a fixed public login and temporary session storage. These persistent-mode notes apply only when the database profile is explicitly selected. See ../operations/portfolio-demo.md for current demo behavior.
+
 # Cash checkout and sales
 
 Use the local medicine-demo profile. All sales routes require admin login; checkout requires a CSRF token. See authentication.md. Accounts, stock, receipts and original checkout requests are stored in PostgreSQL and survive restarts. No tax, discounts, returns or non-cash payments are included.
@@ -23,3 +25,4 @@ The checkoutId is also the sale ID and an idempotency key: retry the identical i
 GET /api/sales returns receipts, newest first. Optional from/to ISO dates filter inclusively in Asia/Karachi time. GET /api/sales/{id} retrieves one receipt; missing IDs return 404. Lists are unpaginated for this portfolio demo.
 
 WorkUnit PostgreSQL transactions and a pessimistic pharmacy lock serialize checkout against stock additions and medicine edits/deactivation across application instances. Stock, movements, receipt and original cart roll back together on failure. Real PostgreSQL tests verify rollback and competing checkouts. Cashier attribution on sale records and public deployment hardening remain future work.
+

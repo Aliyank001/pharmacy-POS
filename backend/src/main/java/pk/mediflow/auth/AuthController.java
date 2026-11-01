@@ -22,12 +22,14 @@ public class AuthController {
     private final AuthService service;
     private final HttpSessionSecurityContextRepository contexts;
     private final HttpSessionCsrfTokenRepository csrf;
+    private final org.springframework.core.env.Environment environment;
 
-    public AuthController(AuthService service, HttpSessionSecurityContextRepository contexts, HttpSessionCsrfTokenRepository csrf) {
+    public AuthController(AuthService service, HttpSessionSecurityContextRepository contexts, HttpSessionCsrfTokenRepository csrf, org.springframework.core.env.Environment environment) {
         this.service = service; this.contexts = contexts; this.csrf = csrf;
+        this.environment = environment;
     }
     @GetMapping("/setup")
-    public Map<String, Boolean> setup() { return Map.of("setupRequired", service.setupRequired()); }
+    public Map<String, Boolean> setup() { return Map.of("setupRequired", service.setupRequired(), "portfolioDemo", environment.acceptsProfiles(org.springframework.core.env.Profiles.of("portfolio-demo"))); }
 
     @GetMapping("/csrf")
     public Map<String, String> csrf(CsrfToken token) { return Map.of("token", token.getToken(), "headerName", token.getHeaderName()); }

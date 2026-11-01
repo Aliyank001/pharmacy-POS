@@ -1,26 +1,16 @@
-# MediFlow PK - Pharmacy Inventory & Billing
+# MediFlow PK - Pharmacy POS portfolio demo
 
-A single-branch pharmacy website focused on Java backend development: Java 21 + Spring Boot + JPA APIs, PostgreSQL persistence, React + TypeScript + Vite interface. No mobile or desktop app is planned.
+Interactive Java Spring Boot + React pharmacy demo. The default portfolio-demo profile requires no database and collects no signup/CNIC information.
 
-## Implemented
+## Try it
 
-- Medicine CRUD, search, validation and deactivation.
-- Batches, expiry, per-unit PKR prices, manual stock entry and movement history.
-- FEFO cash checkout, authoritative BigDecimal totals, stock deduction, duplicate-request protection and receipts.
-- Browser screens: overview, medicines, inventory, point of sale, sales history and printing.
-- Sample-data button; backend startup, API, validation, concurrency and checkout tests.
-- First-admin signup with CNIC validation, BCrypt passwords, session login/logout and CSRF-protected APIs.
-- Flyway migrations, database constraints, durable stock/sales and transactional checkout with database locking.
-
-## Run the website
-
-Create an empty pharmacy_db database in PostgreSQL. Copy backend/local-db.properties.example to backend/local-db.properties and set the local password there (the real file is Git-ignored). See [database setup](docs/database/persistence.md).
+Public demo login: demo@mediflow.local / Demo123! (also displayed and prefilled on the login page).
 
 Terminal 1:
 
 ```powershell
 cd backend
-mvn "-Dmaven.repo.local=.m2-cache" spring-boot:run "-Dspring-boot.run.profiles=medicine-demo"
+mvn "-Dmaven.repo.local=.m2-cache" spring-boot:run
 ```
 
 Terminal 2:
@@ -31,14 +21,34 @@ npm ci
 npm run dev
 ```
 
-Skip npm ci after dependencies are installed. Open http://127.0.0.1:5173, create the first admin account, then click Load sample data. Signup closes after the first account; log in with that account afterward. The demo backend binds to 127.0.0.1:8081 so it can coexist with another project on 8080; Vite proxies /api to 8081. Business endpoints require admin authentication in every profile. Standard Maven can be used without the project-local cache option when dependencies are available in the default user cache.
+Skip npm ci after installation. Open http://127.0.0.1:5173 and click Try demo. Java runs on 8081; Vite proxies API requests there. The legacy medicine-demo profile is an alias for portfolio-demo.
 
-Checks: backend `mvn "-Dmaven.repo.local=.m2-cache" test`; frontend `npm run build`.
+## Demo behavior
 
-## Try and extend
+- Signup is disabled. No real personal details are needed.
+- Each browser session has isolated, temporary medicines, stock and sales in Java memory.
+- Eight sample medicines and batches load automatically after login.
+- Refreshing the page or clicking Reset demo discards that session's changes and reloads sample data.
+- Tabs sharing a browser session share the same temporary workspace. Other browser sessions are unaffected.
+- Logout/session expiry also discards temporary data. PostgreSQL, JPA and Flyway are disabled in demo mode; local database passwords are not loaded.
+- Existing PostgreSQL data has not been deleted. The optional database profile retains the previous persistent implementation for future client work.
 
-See [walkthrough](docs/operations/try-the-demo.md), [Medicine API](docs/api/medicines.md), [Stock API](docs/api/stock.md) and [Sales API](docs/api/sales.md).
+## Features
 
-Accounts and business data are saved in PostgreSQL and survive restarts. After restarting Java, log in again with the existing account; signup stays closed. Use synthetic details for portfolio testing. See [authentication](docs/api/authentication.md) and [persistence](docs/database/persistence.md). Production provisioning, backup/restore and deployment remain future work. Multi-branch SaaS, open multi-user registration, Excel import, clinic records and supplier accounting are outside this portfolio scope. Cash only; no tax, discounts or returns yet.
+Medicine add/edit/search/deactivate, batch stock entry, expiry checks, inventory history, cash POS, Java-calculated FEFO billing, printable receipts, sales history and overview cards. Prices and medicines are illustrative. No real sales, tax, discounts or refunds are included.
 
-![Dashboard](docs/screenshots/dashboard.jpg)
+## Checks
+
+Backend: mvn "-Dmaven.repo.local=.m2-cache" test. Frontend: npm run build.
+
+Tests cover signup closure, public demo login, absent database beans, visitor isolation, reset, authentication, stock and billing logic. Real PostgreSQL tests remain opt-in and are skipped by normal demo tests.
+
+## Optional persistent mode
+
+Only when explicitly needed: configure backend/local-db.properties and start with -Dspring-boot.run.profiles=database. This connects PostgreSQL and re-enables first-admin signup. See docs/database/persistence.md; the current portfolio defaults and credentials are not a client production deployment.
+
+Online hosting, HTTPS, resource limits and portfolio presentation can be added separately. No mobile/desktop app is planned.
+
+## Public demo hosting
+
+The overview includes a three-step trial guide and five sample bills; About project links to the source. See [deployment instructions](docs/operations/live-deployment.md) for the Docker/Render setup, HTTPS, request limits and session limits. No database is required for the public demo.

@@ -10,6 +10,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class InMemoryMedicineRepository implements MedicineRepository {
     private final ConcurrentHashMap<UUID, Medicine> medicines = new ConcurrentHashMap<>();
+    public void clear() { medicines.clear(); }
 
     @Override
     public Medicine save(Medicine medicine) {

@@ -28,7 +28,7 @@ import static org.assertj.core.api.Assertions.*;
 
 /** Real PostgreSQL, isolated generated schema; never writes or clears the application's public schema. */
 @EnabledIfSystemProperty(named = "pharmacy.db.integration", matches = "true")
-@ActiveProfiles({"medicine-demo", "database-it"})
+@ActiveProfiles({"database", "database-it"})
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class PostgresPersistenceTest {
@@ -72,7 +72,7 @@ class PostgresPersistenceTest {
         // A fresh application context has new services, repositories and connection pool.
         // It must recover the same account, stock, receipt and idempotency record from PostgreSQL.
         try (var reopened = new SpringApplicationBuilder(MediFlowApplication.class).run(
-                "--spring.profiles.active=medicine-demo,database-it", "--server.port=0",
+                "--spring.profiles.active=database,database-it", "--server.port=0",
                 "--spring.flyway.schemas=" + SCHEMA, "--spring.flyway.default-schema=" + SCHEMA,
                 "--spring.jpa.properties.hibernate.default_schema=" + SCHEMA)) {
             assertThat(reopened.getBean(AuthService.class).login(new LoginRequest("persistence@example.test", "Testing123!"))).isNotNull();
@@ -111,3 +111,4 @@ class PostgresPersistenceTest {
         new JdbcTemplate(dataSource).execute("DROP SCHEMA \"" + SCHEMA + "\" CASCADE");
     }
 }
+

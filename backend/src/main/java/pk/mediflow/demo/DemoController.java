@@ -10,7 +10,7 @@ import pk.mediflow.medicines.*;
 import pk.mediflow.inventory.*;
 import pk.mediflow.persistence.WorkUnit;
 
-@Profile("medicine-demo")
+@Profile({"medicine-demo", "portfolio-demo", "database-it"})
 @RestController
 @RequestMapping("/api/demo")
 public class DemoController {
@@ -51,4 +51,5 @@ public class DemoController {
         return Map.of("message", "8 sample medicines and batches loaded");
     }
 }
+
 

@@ -1,0 +1,9 @@
+.git
+**/node_modules
+**/target
+**/.m2-cache
+**/local-db.properties
+**/.env
+**/.env.*
+**/*.log
+docs

@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository
-@Profile("!test")
+@Profile("!test & !portfolio-demo")
 @Transactional(readOnly = true)
 public class JpaSaleRepository implements SaleRepository {
     private final EntityManager entities;
@@ -22,3 +22,4 @@ public class JpaSaleRepository implements SaleRepository {
         return entities.createQuery("from SaleEntity order by createdAt desc", SaleEntity.class).getResultList().stream().map(SaleEntity::toDomain).toList();
     }
 }
+

@@ -1,3 +1,5 @@
+> Current default: portfolio-demo uses a fixed public login and temporary session storage. These persistent-mode notes apply only when the database profile is explicitly selected. See ../operations/portfolio-demo.md for current demo behavior.
+
 # Admin signup, login and logout
 
 This is a single-pharmacy, single-admin application. The first signup creates the admin; subsequent signups return 409 even after logout or backend restart. The account and first-admin uniqueness are stored in PostgreSQL. Restarting Java ends sessions but does not delete accounts or reopen signup. See ../database/persistence.md.
@@ -30,3 +32,4 @@ Responses include id, name, normalized email, maskedCnic and role ADMIN. Passwor
 Sessions use HttpOnly, SameSite=Lax cookies and expire after 30 minutes of inactivity. Enable SESSION_COOKIE_SECURE=true under HTTPS when deployment is implemented. Access controls cover medicines, stock, sales and demo seeding. The demo profile only provides local binding/port and sample-data availability; it no longer bypasses security.
 
 Password recovery, email verification, login throttling and HTTPS deployment remain future work. Before exposing initial setup publicly, it also needs a controlled provisioning process so a stranger cannot claim the first admin account.
+

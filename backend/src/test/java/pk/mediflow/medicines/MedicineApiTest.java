@@ -12,7 +12,7 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
 import static org.assertj.core.api.Assertions.assertThat;
 
-@ActiveProfiles({"medicine-demo", "test"})
+@ActiveProfiles("test")
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class MedicineApiTest {
     @LocalServerPort int port;
@@ -58,5 +58,6 @@ class MedicineApiTest {
         assertThat(request("GET", "/api/users", null).statusCode()).isEqualTo(403);
     }
 }
+
 
 

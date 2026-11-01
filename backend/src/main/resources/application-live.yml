@@ -1,0 +1,15 @@
+# Activate with portfolio-demo,live behind Render's managed HTTPS proxy.
+server:
+  address: 0.0.0.0
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+  servlet:
+    session:
+      timeout: 15m
+      cookie:
+        secure: true
+  tomcat:
+    max-connections: 100
+    accept-count: 50
+    threads:
+      max: 40

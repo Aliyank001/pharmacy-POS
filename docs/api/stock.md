@@ -1,3 +1,5 @@
+> Current default: portfolio-demo uses a fixed public login and temporary session storage. These persistent-mode notes apply only when the database profile is explicitly selected. See ../operations/portfolio-demo.md for current demo behavior.
+
 # Manual stock and batches
 
 Medicines, batches and stock movements are stored in PostgreSQL and survive restarts. The website includes Inventory forms and checkout. Pack/strip unit conversion remains outside this version.
@@ -56,3 +58,4 @@ Expired quantities remain in totalQuantity and history, but are excluded from se
 ## Java design
 
 StockController -> StockService -> WorkUnit -> JpaStockRepository. Batch balances and movement records commit together. The WorkUnit database row lock serializes writes across application instances to prevent lost updates. Clock injection makes date rules testable. Memory repositories are test-only. See ../database/persistence.md.
+

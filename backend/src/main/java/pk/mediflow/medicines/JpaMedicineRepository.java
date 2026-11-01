@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository
-@Profile("!test")
+@Profile("!test & !portfolio-demo")
 @Transactional(readOnly = true)
 public class JpaMedicineRepository implements MedicineRepository {
     private final EntityManager entities;
@@ -23,3 +23,4 @@ public class JpaMedicineRepository implements MedicineRepository {
         return entities.createQuery("from MedicineEntity", MedicineEntity.class).getResultList().stream().map(MedicineEntity::toDomain).toList();
     }
 }
+

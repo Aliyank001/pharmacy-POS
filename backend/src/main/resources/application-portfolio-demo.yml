@@ -1,0 +1,10 @@
+# No JDBC, JPA, Flyway or local password file is loaded in this mode.
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
+      - org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration
+      - org.springframework.boot.flyway.autoconfigure.FlywayAutoConfiguration
+server:
+  address: 127.0.0.1
+  port: ${PORT:8081}
