@@ -1,0 +1,3 @@
+# Copy to local-db.properties and enter your password there, never in chat.
+# local-db.properties is ignored by Git. Launch Maven from backend/.
+spring.datasource.password=
