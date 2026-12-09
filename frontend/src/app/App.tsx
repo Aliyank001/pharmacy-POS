@@ -12,6 +12,7 @@ let initialReset: Promise<unknown> | undefined;
 function prepareDemo() {
   if (!initialReset) {
     sessionStorage.removeItem('mediflow-checkout');
+    sessionStorage.removeItem('mediflow-cart');sessionStorage.removeItem('mediflow-held');
     initialReset=api('/demo/reset','POST').catch(error=>{initialReset=undefined;throw error;});
   }
   return initialReset;
@@ -25,7 +26,7 @@ export default function App() {
       const admin=await api<Admin>('/auth/me');
       if(mode.portfolioDemo)await prepareDemo();
       return admin;
-    } catch(e){if(e instanceof ApiError&&e.status===401)return null;throw e;}
+    } catch(e){if(e instanceof ApiError&&e.status===401){initialReset=undefined;return null;}throw e;}
   }, retry:false,refetchInterval:30000});
   const setup=useQuery({queryKey:['auth-setup'],queryFn:()=>api<Setup>('/auth/setup'),retry:false,refetchInterval:30000});
   useEffect(()=>{const expired=()=>{void client.invalidateQueries({queryKey:['session']});};window.addEventListener('mediflow-session-expired',expired);return()=>window.removeEventListener('mediflow-session-expired',expired);},[client]);
@@ -33,13 +34,16 @@ export default function App() {
     await client.cancelQueries({queryKey:['session']});
     if(setup.data?.portfolioDemo)await prepareDemo();
     client.removeQueries({queryKey:['workspace']});client.setQueryData(['session'],admin);
+    client.removeQueries({queryKey:['pos-returns']});client.removeQueries({queryKey:['pos-report']});
     client.setQueryData(['auth-setup'],{setupRequired:false,portfolioDemo:setup.data?.portfolioDemo??false});
     setLogoutError('');navigate('/',{replace:true});
   };
   const logout=async()=>{setLogoutError('');try{
     await api('/auth/logout','POST');await client.cancelQueries({queryKey:['session']});await client.cancelQueries({queryKey:['workspace']});
     client.removeQueries({queryKey:['workspace']});client.setQueryData(['session'],null);initialReset=undefined;
-    sessionStorage.removeItem('mediflow-checkout');navigate('/login',{replace:true});
+    client.removeQueries({queryKey:['pos-returns']});client.removeQueries({queryKey:['pos-report']});
+    sessionStorage.removeItem('mediflow-checkout');
+    sessionStorage.removeItem('mediflow-cart');sessionStorage.removeItem('mediflow-held');navigate('/login',{replace:true});
   }catch(e){setLogoutError(e instanceof Error?e.message:'Logout failed. Please retry.');}};
   if(session.isPending||setup.isPending)return <main className="auth-loading"><div className="spinner"/><h2>Opening your pharmacy…</h2></main>;
   if(session.isError||setup.isError)return <main className="auth-loading"><h2>Connect your Java backend</h2><p>{session.error?.message||setup.error?.message}</p><button className="primary" onClick={()=>{void session.refetch();void setup.refetch();}}>Try again</button></main>;

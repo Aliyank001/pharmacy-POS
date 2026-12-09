@@ -49,6 +49,9 @@ class MedicineApiTest {
             .contains("\"totalElements\":0");
         assertThat(request("GET", "/api/medicines?search=Panadol&active=false", null).body())
             .contains("Panadol Extra");
+        assertThat(request("PATCH", location + "/activate", null).body()).contains("\"active\":true");
+        assertThat(request("GET", "/api/medicines?search=Panadol&active=true", null).body())
+            .contains("\"totalElements\":1");
         assertThat(request("POST", "/api/medicines", "{\"name\":\" \"}").statusCode()).isEqualTo(400);
         assertThat(request("POST", "/api/medicines", "{").statusCode()).isEqualTo(400);
         assertThat(request("GET", "/api/medicines?page=-1", null).statusCode()).isEqualTo(400);

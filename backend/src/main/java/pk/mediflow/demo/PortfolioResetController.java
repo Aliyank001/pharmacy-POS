@@ -16,15 +16,17 @@ public class PortfolioResetController {
     private final DemoController seed;
     private final WorkUnit work;
     private final PortfolioSampleSales samples;
+    private final DemoPosService pos;
     public PortfolioResetController(PortfolioMedicines medicines, PortfolioStock stock, PortfolioSales sales,
-            PortfolioState state, DemoController seed, WorkUnit work, PortfolioSampleSales samples) {
+            PortfolioState state, DemoController seed, WorkUnit work, PortfolioSampleSales samples, DemoPosService pos) {
         this.medicines=medicines; this.stock=stock; this.sales=sales; this.state=state; this.seed=seed; this.work=work;
         this.samples=samples;
+        this.pos=pos;
     }
     @PostMapping("/reset")
     public Map<String,String> reset() {
         return work.write(() -> {
-            sales.clear(); stock.clear(); medicines.clear(); state.clear();
+            pos.clear(); sales.clear(); stock.clear(); medicines.clear(); state.clear();
             seed.seed();
             samples.seed();
             return Map.of("message", "Your demo workspace has been reset to sample data");

@@ -19,7 +19,27 @@ Keep **one instance**: workspaces and sessions live in that Java process. Restar
 
 Render Free sleeps after 15 minutes without inbound traffic; the next visitor waits for startup and logs in again. A paid instance avoids that sleep. Check current Render usage/plan limits before choosing a plan.
 
-## Optional local container check
+## Free hosting and portfolio link (checked 8 December 2026)
+
+Render's official documentation still lists Free Web Services. Create a **Web Service**, connect this repository, select Docker, leave Root Directory blank, set Dockerfile Path to `./Dockerfile`, explicitly choose **Free compute**, set `SPRING_PROFILES_ACTIVE=portfolio-demo,live` and health check `/api/health`. The existing `render.yaml` also specifies `plan: free`. Frontend and backend run together; do not add a paid PostgreSQL database, disk or second frontend service for this demo.
+
+If your account asks for payment, inspect the selected compute/service/workspace plan and any monthly usage warning. These are different from the free Web Service offering. Account-specific verification or eligibility cannot be determined from this repository; capture the actual payment screen before buying a plan. Free services sleep after 15 minutes without traffic and monthly limits apply.
+
+On your existing website, add a link that opens the deployed demo as a separate page (replace the placeholder with the actual HTTPS URL):
+
+```html
+<a href="https://YOUR-DEMO.onrender.com/login" target="_blank" rel="noopener noreferrer">
+  Try Pharmacy POS demo
+</a>
+```
+
+Visitors click Open demo account; Java creates a separate session, loads samples and handles their sales. Use this link rather than a cross-site iframe: the application's session cookies and frame protections are designed for opening the demo directly. No CORS change is needed to link to it.
+
+Hugging Face's current Spaces docs require a paid plan to create new Docker/Gradio compute Spaces, even though CPU Basic has no hourly cost, so it is not a zero-cost alternative for a new account. Oracle Cloud Always Free VM is another possible route for running the existing Docker image, but requires card verification, manual server/TLS setup, available free capacity and compliance with its idle-reclamation policy. It is not guaranteed always-on hosting.
+
+Sources: https://render.com/docs/your-first-deploy, https://render.com/docs/free, https://huggingface.co/docs/hub/spaces-overview, https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm.
+
+## Local Docker command
 
 With Docker installed: `docker build -t mediflow-demo .` then `docker run --rm -p 8081:8080 -e SPRING_PROFILES_ACTIVE=portfolio-demo -e PORT=8080 -e SERVER_ADDRESS=0.0.0.0 mediflow-demo`. Open `http://localhost:8081`. The live profile requires HTTPS and Secure cookies, so use it behind a TLS proxy.
 

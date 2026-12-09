@@ -14,6 +14,14 @@ Build a single-branch Pharmacy Inventory & Billing website using Java Spring Boo
 8. Browser screens: connect medicines, inventory, checkout, sales history and dashboard to Java APIs.
 9. Portfolio delivery: core business tests, sample data, README, screenshots and deployment.
 
+## POS portfolio additions
+
+The portfolio-demo profile now supports partial returns, refunds at original invoice prices, optional inspected-stock restocking, duplicate-request protection, mandatory reasons, stock corrections with movement history, daily gross/refund/net cash reports and CSV export. Original invoices stay immutable. Refunds are reported on processing date; net cash is not profit. Expired returns may be refunded but cannot be restocked.
+
+The web POS retains the current draft while navigating and holds up to five bills within the browser session. Refresh resets all demo data, drafts and held bills. Held bills reserve no inventory; Java revalidates stock and prices at checkout.
+
+These additions use a session-scoped in-memory ledger and are intentionally available in portfolio-demo only. A real client rollout still needs persisted returns/corrections, backups, access roles, accounting/tax requirements and operational testing. Cash-only sales without discounts remain the defined demo payment flow.
+
 Out of scope: mobile/desktop apps, multi-business/branch SaaS, public signup, detailed staff permissions, Excel import/export, transfers, supplier accounting, clinic records, shifts, expenses, notifications, tax integrations and offline operation.
 
 

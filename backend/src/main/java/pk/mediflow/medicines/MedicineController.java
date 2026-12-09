@@ -35,4 +35,7 @@ public class MedicineController {
 
     @PatchMapping("/{id}/deactivate")
     public Medicine deactivate(@PathVariable UUID id) { return service.deactivate(id); }
+
+    @PatchMapping("/{id}/activate")
+    public Medicine activate(@PathVariable UUID id) { return service.activate(id); }
 }

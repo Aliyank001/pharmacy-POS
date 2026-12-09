@@ -2,9 +2,11 @@
 
 Interactive Java Spring Boot + React pharmacy demo. The default portfolio-demo profile requires no database and collects no signup/CNIC information.
 
+The portfolio POS includes FEFO checkout, cash receipts, up to five held bills, partial returns with printable refund receipts, reasoned stock-count corrections, and Java-calculated daily gross/refund/net cash reports with CSV download. Returns and corrections are session-isolated demo features; the optional PostgreSQL profile does not yet persist these new ledgers.
+
 ## Try it
 
-Public demo login: demo@mediflow.local / Demo123! (also displayed and prefilled on the login page).
+Click **Open demo account** to start an isolated temporary workspace. No signup or personal details are required. Public credentials remain available under Demo login details: demo@mediflow.local / Demo123!.
 
 Terminal 1:
 

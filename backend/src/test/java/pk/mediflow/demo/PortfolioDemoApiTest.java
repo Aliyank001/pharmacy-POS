@@ -36,6 +36,11 @@ class PortfolioDemoApiTest {
         assertThat(send(first,"POST","/api/auth/signup","{}").statusCode()).isEqualTo(403);
         assertThat(send(first,"GET","/api/medicines",null).statusCode()).isEqualTo(401);
         login(first);login(second);
+        assertThat(send(first,"GET","/api/demo/pos/returns",null).body()).isEqualTo("[]");
+        assertThat(send(first,"POST","/api/demo/pos/adjustments","{}").statusCode()).isEqualTo(400);
+        String reportPath="/api/demo/pos/report?from="+java.time.LocalDate.now(java.time.ZoneId.of("Asia/Karachi")).minusDays(7)+"&to="+java.time.LocalDate.now(java.time.ZoneId.of("Asia/Karachi"));
+        assertThat(send(first,"GET",reportPath,null).body()).contains("\"bills\":5","\"netSales\":");
+        assertThat(send(first,"GET",reportPath.replace("/report?","/report.csv?"),null).body()).contains("Date,Gross sales PKR","TOTAL,");
         assertThat(send(first,"GET","/api/medicines",null).body()).contains("\"totalElements\":8");
         var created=send(first,"POST","/api/medicines","{\"name\":\"Visitor Only\",\"strength\":\"100mg\",\"dosageForm\":\"Tablet\"}");
         assertThat(created.statusCode()).isEqualTo(201);

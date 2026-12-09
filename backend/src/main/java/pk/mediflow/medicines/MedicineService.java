@@ -66,6 +66,13 @@ public class MedicineService {
         return work.write(() -> deactivateInternal(id));
     }
 
+    public Medicine activate(UUID id) {
+        return work.write(() -> {
+            Medicine m=get(id);
+            return repository.save(new Medicine(m.id(),m.name(),m.genericName(),m.strength(),m.dosageForm(),m.manufacturer(),true));
+        });
+    }
+
     private Medicine deactivateInternal(UUID id) {
         Medicine m = get(id);
         return repository.save(new Medicine(m.id(), m.name(), m.genericName(), m.strength(),
